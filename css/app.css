@@ -1,0 +1,496 @@
+/* 灯り横丁 — Akari Yokocho (Telegram Mini App)
+   Palet, Compose sürümündeki renklerle aynı: Ink, LanternRed, WarmPaper, Wood, TileBack. */
+
+:root {
+  --ink: #432d2b;
+  --lantern: #b73b32;
+  --paper: #fff4e0;
+  --wood: #6d4232;
+  --tile: #ffe8c5;
+  --tile-line: #e2c9a6;
+  --empty: #8d624b;
+  --gold: #a57620;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  min-height: var(--tg-viewport-stable-height, 100vh);
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans JP",
+    system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: linear-gradient(180deg, #fff0da 0%, #ebd2b5 100%);
+  background-attachment: fixed;
+  -webkit-text-size-adjust: 100%;
+  padding-bottom: calc(10px + var(--safe-bottom));
+}
+
+#app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: calc(8px + var(--safe-top)) 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+body.is-ready #app { opacity: 1; }
+
+/* ---------- üst bar ---------- */
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.lantern { display: flex; flex: 0 0 auto; }
+.lantern svg { display: block; }
+
+.titles { flex: 1 1 auto; min-width: 0; }
+
+.titles h1 {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.15;
+  letter-spacing: .04em;
+  font-weight: 900;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#subtitle {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  color: var(--wood);
+  font-weight: 600;
+}
+
+.welcome {
+  margin: 2px 0 0;
+  font-size: 10.5px;
+  color: var(--lantern);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.welcome:empty { display: none; }
+
+.bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+/* ---------- ortak ---------- */
+
+.card {
+  background: #fbf7ef;
+  border: 1px solid #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(109, 66, 50, .08);
+}
+
+/* ---------- istatistikler ---------- */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+
+.stat {
+  padding: 7px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  background: var(--paper);
+  border-radius: 16px;
+  border: 1px solid #fff;
+  min-width: 0;
+}
+
+.stat-label {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--wood);
+  white-space: nowrap;
+}
+
+.stat-value {
+  font-size: 16.5px;
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.stat-hint {
+  font-size: 8px;
+  font-weight: 600;
+  color: rgba(109, 66, 50, .75);
+  white-space: nowrap;
+}
+
+/* ---------- sipariş ---------- */
+
+.order { padding: 11px 12px; }
+
+.order-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.order-icon { font-size: 24px; flex: 0 0 auto; }
+.order-body { flex: 1 1 auto; min-width: 0; }
+
+.order-label {
+  margin: 0;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--wood);
+}
+
+.order-request {
+  margin: 2px 0 0;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.order-reward {
+  flex: 0 0 auto;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.order-hint {
+  margin: 6px 0 0;
+  font-size: 10.5px;
+  color: rgba(109, 66, 50, .9);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- hikâye + mesaj ---------- */
+
+.story {
+  margin: 0;
+  padding: 9px 11px;
+  border-radius: 14px;
+  background: #d9b994;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.message {
+  margin: 0;
+  min-height: 15px;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--lantern);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- tahta ---------- */
+
+.board {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  padding: 7px;
+  border-radius: 19px;
+  background: var(--wood);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, .25);
+  touch-action: manipulation;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+  border-radius: 12px;
+  border: 1px solid var(--tile-line);
+  background: var(--tile);
+  color: var(--wood);
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+  min-width: 0;
+  min-height: 0;
+}
+
+.tile.is-empty {
+  background: rgba(141, 98, 75, .45);
+  border-color: rgba(226, 201, 166, .5);
+}
+
+.tile.is-empty .tile-icon {
+  font-size: 15px;
+  font-weight: 300;
+  color: #eacba8;
+  line-height: 1;
+}
+
+.tile.is-filled .tile-icon {
+  font-size: clamp(17px, 7.2vw, 27px);
+  line-height: 1;
+}
+
+.tile .tile-tier {
+  font-size: 8.5px;
+  font-weight: 800;
+  color: var(--wood);
+  line-height: 1.05;
+}
+
+.tile.is-empty .tile-tier { display: none; }
+
+.tile.is-selected {
+  border: 3px solid #ffc65a;
+  transform: scale(1.07);
+  box-shadow: 0 0 0 2px rgba(255, 198, 90, .35), 0 4px 10px rgba(0, 0, 0, .22);
+  z-index: 2;
+}
+
+.tile:active { transform: scale(.96); }
+.tile.is-selected:active { transform: scale(1.04); }
+
+.tile.pop { animation: pop .22s ease; }
+
+@keyframes pop {
+  0% { transform: scale(.82); }
+  60% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- düğmeler ---------- */
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.button {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 12px 10px;
+  border-radius: 15px;
+  border: none;
+  cursor: pointer;
+  transition: transform .1s ease, filter .15s ease;
+  min-height: 44px;
+}
+
+.button:active { transform: translateY(1px) scale(.99); }
+
+.button.ghost {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1.5px solid #e2c9a6;
+}
+
+.button.primary {
+  background: var(--lantern);
+  color: #fff;
+  box-shadow: 0 3px 0 #8f2a23;
+}
+
+.button.restore {
+  width: 100%;
+  margin-top: 2px;
+  background: var(--gold);
+  color: #fff;
+  font-size: 11.5px;
+  border-radius: 13px;
+  padding: 11px;
+}
+
+.button.restore:disabled {
+  background: #d8c7ae;
+  color: rgba(255, 255, 255, .85);
+  box-shadow: none;
+  cursor: default;
+}
+
+/* ---------- sokak ---------- */
+
+.street { padding: 11px 12px; display: flex; flex-direction: column; gap: 6px; }
+
+.street-head { display: flex; justify-content: space-between; align-items: center; }
+
+.street-label {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  color: var(--wood);
+}
+
+.street-value {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.street-lanterns { display: flex; gap: 4px; }
+.street-lantern { font-size: 16px; opacity: .2; transition: opacity .3s ease; }
+.street-lantern.is-on { opacity: 1; }
+
+.street-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #e7d6c1;
+  overflow: hidden;
+}
+
+.street-bar {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #e7a547, var(--lantern));
+  transition: width .35s ease;
+}
+
+.street-hint {
+  margin: 0;
+  font-size: 9.5px;
+  color: var(--wood);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- alt satır ---------- */
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2px 2px 0;
+  gap: 6px;
+}
+
+.link-button {
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--wood);
+  background: none;
+  border: none;
+  padding: 8px 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.link-button.muted { color: rgba(109, 66, 50, .75); }
+
+.icon-button {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(109, 66, 50, .22);
+  background: rgba(255, 244, 224, .85);
+  color: var(--wood);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#lang-button {
+  min-width: 34px;
+  min-height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 244, 224, .85);
+  border: 1px solid rgba(109, 66, 50, .22);
+  color: var(--lantern);
+  font-weight: 900;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- küçük ekran ---------- */
+
+@media (max-width: 360px) {
+  #app { padding-left: 10px; padding-right: 10px; gap: 8px; }
+  .titles h1 { font-size: 18px; letter-spacing: 0; }
+  .stat-value { font-size: 15px; }
+  .order-request { font-size: 13.5px; }
+  .button { font-size: 11px; padding: 11px 8px; }
+}
+
+@media (max-width: 340px) {
+  .titles h1 { font-size: 15.5px; }
+  #subtitle { font-size: 10.5px; }
+  #app { gap: 7px; }
+}
+
+@media (min-width: 420px) {
+  .tile.is-filled .tile-icon { font-size: 30px; }
+  .stat-value { font-size: 18px; }
+}
+
+/* ---------- karanlık tema (Telegram gece modu) ---------- */
+
+html[data-tg-theme="dark"] {
+  --ink: #f6e7d4;
+  --paper: #33251f;
+  --tile: #4a3427;
+  --tile-line: #6a4a36;
+  --wood: #d9b994;
+  --gold: #e0b463;
+}
+
+html[data-tg-theme="dark"] body {
+  background: linear-gradient(180deg, #2a1d18 0%, #1b1310 100%);
+  color: #f6e7d4;
+}
+
+html[data-tg-theme="dark"] .card { background: #33251f; border-color: #4a3427; }
+html[data-tg-theme="dark"] .stat { background: #3d2c24; border-color: #4a3427; }
+html[data-tg-theme="dark"] .story { background: #4a3427; color: #f6e7d4; }
+html[data-tg-theme="dark"] .button.ghost { background: #3d2c24; color: #f6e7d4; border-color: #6a4a36; }
+html[data-tg-theme="dark"] .street-track { background: #4a3427; }
+html[data-tg-theme="dark"] .board { background: #2a1d18; }
+html[data-tg-theme="dark"] .tile.is-filled .tile-icon,
+html[data-tg-theme="dark"] .tile .tile-tier { color: #f3dcbd; }
+html[data-tg-theme="dark"] .icon-button,
+html[data-tg-theme="dark"] #lang-button { background: #3d2c24; border-color: #6a4a36; }

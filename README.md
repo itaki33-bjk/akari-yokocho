@@ -1,0 +1,76 @@
+# 灯り横丁 — Akari Yokocho · Telegram Mini App
+
+Japon pazarı için yapılmış merge-puzzle oyununun (Kotlin/Compose sürümü: `../app`) **Telegram içinde
+çalışan web sürümü**. Derleme adımı yok; statik dosyalar herhangi bir HTTPS sunucusunda çalışır.
+
+## Dosyalar
+
+```
+telegram/
+├── index.html              tek ekran
+├── css/app.css             tasarım (Compose paletiyle aynı renkler + gece modu)
+├── js/engine.js            saf merge kuralları (Kotlin MergeEngine portu)
+├── js/state.js             oyun durumu, enerji yenilenmesi, kayıt
+├── js/telegram.js          Telegram WebApp köprüsü (haptik, CloudStorage, paylaşım)
+├── js/app.js               arayüz (render + etkileşim), JA/EN metinler
+├── vendor/telegram-web-app.js   Telegram SDK (yerel kopya, CDN yok)
+├── audio/*.wav             oyun müziği + birleşme/puan sesleri (APK ile aynı)
+└── test/engine.test.mjs    kural + durum testleri (18 test)
+```
+
+Testler: `node test/engine.test.mjs`
+
+## Oynanış (APK ile birebir)
+
+- 5×5 tahtada aynı seviyedeki iki öğeye dokun → bir üst seviyeye birleşir (🍃→🫙→🫖→🍵→🍡→🎎).
+- **Hasat**: 1 enerji harcayıp tahtaya yaprak ekler. Enerji 30'da durur, **2 dakikada 1** yenilenir;
+  oyun kapalıyken geçen süre de sayılır.
+- **Sipariş**: sırayla "茶筒 / 抹茶椀" (tier 2 ve 3) istenir; teslim = `25 + tier×10` kuruş ve +4 enerji.
+- **Sokak onarımı**: 100 / 150 / 200 / 250 / 300 kuruş ile 5 aşama (提灯 → 看板 → 縁台 → 暖簾 → 開店).
+- **Karıştır**: tahta dolduğunda öğeleri yeniden dizer (dolu tahtada birleşme varsa kapalıdır — orijinal davranış).
+- **Dil**: 日本語 ⇄ English. Dil, ilk açılışta Telegram kullanıcı diline göre seçilir.
+- **Kayıt**: Telegram `CloudStorage` (hesaba bağlı, cihazlar arası) → yoksa `localStorage`.
+
+## Telegram'a bağlama (tek seferlik, ~2 dakika)
+
+1. **Yayına al** — oyun bir HTTPS adresinde olmalı (aşağıdaki "Yayın" bölümü).
+2. **BotFather** → `/newapp` (veya mevcut botta `/setmenubutton`):
+   - Bot seç → uygulama adı → **Web App URL** = yayındaki adres (`https://.../`).
+   - Menü butonu olarak eklendiğinde sohbetin sol altındaki butondan açılır.
+3. Alternatif: sohbete `https://t.me/<bot_kullanıcı_adı>/<uygulama_kısa_adı>` linki gönderilir.
+
+Not: Mini App yalnız **HTTPS** adreslerde açılır; `http://` veya IP adresi çalışmaz.
+
+## Yayın
+
+Statik dosya: `index.html`, `css/`, `js/`, `vendor/`, `audio/` klasörlerini olduğu gibi yükle.
+GitHub Pages / Netlify / Cloudflare Pages / cPanel fark etmez.
+
+GitHub Pages ile (bu depo):
+
+```bash
+git push origin main      # Pages "main / (root)" olarak ayarlı
+```
+
+Adres: `https://itaki33-bjk.github.io/akari-yokocho/`
+
+## Telegram içinde çalışan ekstralar
+
+- `Telegram.WebApp.ready/expand`, üst bar rengi, dikey kaydırma kilidi.
+- Haptik geri bildirim (birleşme, teslim, hata durumları).
+- `CloudStorage` ile ilerleme kaydı; `initDataUnsafe.user.first_name` ile karşılama.
+- Paylaşım butonu: `t.me/share/url` ile oyunu arkadaşa gönderme.
+- Gece modu: Telegram koyu temada palet otomatik koyulaşır.
+
+## Test edilenler
+
+| Kontrol | Sonuç |
+|---|---|
+| Kural/durum testleri (`node test/engine.test.mjs`) | 18/18 geçti |
+| 360 dp ve 320 dp genişlik | yatay taşma yok (`scrollWidth == innerWidth`) |
+| Birleşme → seviye +1, puan `tier×12` | doğrulandı |
+| Teslim → +45 kuruş (tier 2), +4 enerji, sipariş sayacı | doğrulandı |
+| Onarım → 100 kuruş düşer, seviye 1/5 | doğrulandı |
+| Hasat → enerji −1, ilk boş slota yaprak | doğrulandı |
+| Kayıt → yenilemede kuruş/enerji/sokak korunuyor | doğrulandı |
+| JA ⇄ EN geçişinde tüm metinler (yer tutucu artığı yok) | doğrulandı |

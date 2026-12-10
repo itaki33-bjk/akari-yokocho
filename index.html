@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#FFF0DA">
+<meta name="description" content="灯り横丁 — Akari Yokocho: a little tea-house merge game for Telegram.">
+<title>灯り横丁 · Akari Yokocho</title>
+<script src="vendor/telegram-web-app.js"></script>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+
+  <header class="bar">
+    <span class="lantern" aria-hidden="true">
+      <svg viewBox="0 0 100 100" width="44" height="44">
+        <circle cx="50" cy="50" r="48" fill="#F6D69C"/>
+        <line x1="50" y1="8" x2="50" y2="22" stroke="#6D4232" stroke-width="4.5" stroke-linecap="round"/>
+        <rect x="22" y="23" width="56" height="57" rx="10" fill="#B73B32"/>
+        <line x1="31" y1="28" x2="31" y2="75" stroke="#FFD46E" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="69" y1="28" x2="69" y2="75" stroke="#FFD46E" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="20" y1="24" x2="80" y2="24" stroke="#6D4232" stroke-width="6" stroke-linecap="round"/>
+        <line x1="20" y1="80" x2="80" y2="80" stroke="#6D4232" stroke-width="6" stroke-linecap="round"/>
+        <line x1="50" y1="81" x2="50" y2="96" stroke="#6D4232" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <div class="titles">
+      <h1 id="title">灯り横丁</h1>
+      <p id="subtitle">小さな茶屋の物語</p>
+      <p id="welcome" class="welcome"></p>
+    </div>
+    <div class="bar-actions">
+      <button id="lang-button" type="button" class="link-button">EN</button>
+      <button id="share-button" type="button" class="icon-button" aria-label="Share">↗</button>
+    </div>
+  </header>
+
+  <section class="stats" aria-label="status">
+    <div class="card stat">
+      <span id="coins-label" class="stat-label">🪙  小判</span>
+      <strong id="coins-value" class="stat-value">0</strong>
+    </div>
+    <div class="card stat">
+      <span id="energy-label" class="stat-label">⚡  元気</span>
+      <strong id="energy-value" class="stat-value">18 / 30</strong>
+      <span id="energy-hint" class="stat-hint"></span>
+    </div>
+    <div class="card stat">
+      <span id="orders-label" class="stat-label">📜  注文</span>
+      <strong id="orders-value" class="stat-value">0</strong>
+    </div>
+  </section>
+
+  <section class="card order" aria-live="polite">
+    <div class="order-head">
+      <span class="order-icon" aria-hidden="true">📦</span>
+      <div class="order-body">
+        <p id="order-label" class="order-label">町のお客さま</p>
+        <p id="order-request" class="order-request">急須をひとつお願いします</p>
+      </div>
+      <span id="order-reward" class="order-reward">+45 🪙</span>
+    </div>
+    <p id="order-hint" class="order-hint">急須ができたら「お届け」を押そう。</p>
+  </section>
+
+  <p id="story" class="story">🏮 ミカと一緒に、祖母の茶屋をもう一度灯そう。</p>
+  <p id="message" class="message" aria-live="polite"></p>
+
+  <div id="board" class="board" role="grid" aria-label="merge board"></div>
+
+  <div class="actions">
+    <button id="harvest-button" type="button" class="button ghost">🍃 茶葉を摘む</button>
+    <button id="deliver-button" type="button" class="button primary">お届け</button>
+  </div>
+
+  <section class="card street">
+    <div class="street-head">
+      <span id="street-label" class="street-label">横丁の修復</span>
+      <span id="street-value" class="street-value">0 / 5</span>
+    </div>
+    <div class="street-lanterns" aria-hidden="true">
+      <span class="street-lantern">🏮</span>
+      <span class="street-lantern">🏮</span>
+      <span class="street-lantern">🏮</span>
+      <span class="street-lantern">🏮</span>
+      <span class="street-lantern">🏮</span>
+    </div>
+    <div class="street-track"><div id="street-bar" class="street-bar"></div></div>
+    <p id="street-hint" class="street-hint">次は「提灯」 · あと 100 小判</p>
+    <button id="restore-button" type="button" class="button restore" disabled>🏮 修復する · 100 小判</button>
+  </section>
+
+  <footer class="foot">
+    <button id="music-button" type="button" class="link-button">♫ 音楽 ON</button>
+    <button id="shuffle-button" type="button" class="link-button">🎲 並べ替え</button>
+    <button id="restart-button" type="button" class="link-button muted">最初から</button>
+  </footer>
+
+</div>
+<script src="js/engine.js"></script>
+<script src="js/telegram.js"></script>
+<script src="js/state.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
