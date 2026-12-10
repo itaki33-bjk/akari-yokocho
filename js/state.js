@@ -158,7 +158,8 @@
     });
     if (unlocked.length) {
       state.collection = state.collection.concat(unlocked);
-      if (state.lastAction !== 'quest_claimed') state.lastAction = 'card_unlocked';
+      var keep = ['merged', 'order_complete', 'street_restored', 'harvested', 'quest_claimed'];
+      if (keep.indexOf(state.lastAction) === -1) state.lastAction = 'card_unlocked';
       return unlocked;
     }
     return [];
