@@ -34,12 +34,15 @@ Testler: `node test/engine.test.mjs`
 ## Telegram'a bağlama (tek seferlik, ~2 dakika)
 
 1. **Yayına al** — oyun bir HTTPS adresinde olmalı (aşağıdaki "Yayın" bölümü).
-2. **BotFather** → `/newapp` (veya mevcut botta `/setmenubutton`):
-   - Bot seç → uygulama adı → **Web App URL** = yayındaki adres (`https://.../`).
-   - Menü butonu olarak eklendiğinde sohbetin sol altındaki butondan açılır.
-3. Alternatif: sohbete `https://t.me/<bot_kullanıcı_adı>/<uygulama_kısa_adı>` linki gönderilir.
+2. **Hazır betikle bağla** (bot token'ı ile):
 
-Not: Mini App yalnız **HTTPS** adreslerde açılır; `http://` veya IP adresi çalışmaz.
+```bash
+BOT_TOKEN=123456:ABC... node tools/set-menu-button.mjs https://itaki33-bjk.github.io/akari-yokocho/
+```
+
+   Botun sohbet menüsüne **Oyun** butonu eklenir; geri almak için aynı komuta `--reset` ekle.
+3. **Elle alternatif** — BotFather → `/newapp` veya `/setmenubutton` → bot seç → **Web App URL**.
+   Mini App yalnız **HTTPS** adreslerde açılır; `http://` veya IP çalışmaz.
 
 ## Yayın
 
