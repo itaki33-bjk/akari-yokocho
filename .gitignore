@@ -1,0 +1,7 @@
+# analitik sırları ve verisi
+api/config.php
+api/data/*.ndjson
+api/data/.guard-*
+
+# cPanel FTP kimliği (asla commit etme)
+.cpanel-ftp

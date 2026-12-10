@@ -76,6 +76,12 @@ Adres: `https://itaki33-bjk.github.io/akari-yokocho/`
 - Paylaşım butonu: `t.me/share/url` ile oyunu arkadaşa gönderme.
 - Gece modu: Telegram koyu temada palet otomatik koyulaşır.
 
+## Ölçüm (cPanel / PHP)
+
+`api/` klasöründe küçük bir uç var: `track.php` (olay kaydı), `stats.php` (JSON), `report.php`
+(PIN'li okunur rapor, D1/D7 kohort tablosu). Kurulum ve FTP ile otomatik yükleme: **`API-SETUP.md`**.
+Kişisel veri saklanmaz: kullanıcı kimliği tuzlu SHA-256, IP yok, çerez yok.
+
 ## Test edilenler
 
 | Kontrol | Sonuç |

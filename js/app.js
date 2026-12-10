@@ -5,6 +5,10 @@
   var S = global.YokochoState;
   var TG = global.YokochoTg;
   var E = global.YokochoEngine;
+  var A = global.YokoAnalytics || {
+    init: function () {}, session: function () {}, event: function () {},
+    merge: function () {}, setLang: function () {}
+  };
 
   var ITEM_ICONS = ['🍃', '🫙', '🫖', '🍵', '🍡', '🎎'];
 
@@ -282,7 +286,7 @@
           '<button type="button" class="quest-claim">' + L('questClaim') + '</button>' +
         '</div>';
       row.querySelector('.quest-claim').addEventListener('click', function () {
-        if (S.claimQuest(quest.id)) { TG.haptic('success'); chime('score'); }
+        if (S.claimQuest(quest.id)) { TG.haptic('success'); chime('score'); A.event('quest'); }
         else TG.haptic('warning');
       });
       el.questList.appendChild(row);
@@ -340,6 +344,7 @@
     });
     setText(el.albumCount, state.collection.length + ' / ' + CARDS.length);
     if (lastCardCount >= 0 && state.collection.length > lastCardCount) {
+      A.event('card');
       el.album.classList.add('has-new');
       setTimeout(function () { el.album.classList.remove('has-new'); }, 1200);
     }
@@ -356,6 +361,7 @@
     setText(el.subtitle, L('subtitle'));
     setText(el.langButton, L('langButton'));
     document.documentElement.lang = lang;
+    A.setLang(lang);
 
     setText(el.coinsLabel, '🪙  ' + L('coins'));
     setText(el.coinsValue, String(state.coins));
@@ -435,7 +441,7 @@
   function onTileClick(event) {
     var index = Number(event.currentTarget.dataset.index);
     var points = S.tapCell(index);
-    if (points > 0) { TG.haptic('light'); chime('merge'); }
+    if (points > 0) { TG.haptic('light'); chime('merge'); A.merge(); }
     else TG.haptic('soft');
   }
 
@@ -446,13 +452,13 @@
   }
 
   function onDeliver() {
-    if (S.deliverOrder() > 0) { TG.haptic('success'); chime('score'); }
+    if (S.deliverOrder() > 0) { TG.haptic('success'); chime('score'); A.event('order'); }
     else TG.haptic('error');
     playMusic();
   }
 
   function onRestore() {
-    if (S.restoreStreet()) { TG.haptic('success'); chime('score'); }
+    if (S.restoreStreet()) { TG.haptic('success'); chime('score'); A.event('street'); }
     else TG.haptic('warning');
   }
 
@@ -494,7 +500,8 @@
   function onShare() {
     var state = S.get();
     var progress = L('shareProgress', state.streetLevel, E.STREET_MAX_LEVEL, state.streak);
-    TG.share(shareLink(), L('shareText') + '\n' + progress);
+    TG.share(shareLink(), L('shareText') + ' — ' + progress);
+    A.event('share');
   }
 
   /* ---------------- başlat ---------------- */
@@ -562,6 +569,7 @@
 
   function start() {
     TG.init();
+    A.init({ lang: code() });
     cacheNodes();
     buildBoard();
     buildQuestRows();
@@ -584,6 +592,7 @@
 
     S.load(function () {
       render(S.get());
+      A.session();
     });
 
     setInterval(function () { S.tickEnergy(); render(S.get()); }, 1000);
