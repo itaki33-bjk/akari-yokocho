@@ -35,6 +35,11 @@ Bu hâliyle D1 ~%20, D7 ~%3 beklenir; reklam parası boşa gider.
 | 6 | **Haftalık liderlik** (en çok sipariş) | Rekabet + geri dönüş | 4-6 saat (backend) |
 | 7 | **Async düello** ("aynı siparişi kim önce teslim eder", arkadaşa meydan okuma kartı) | %30+ D30 tavanı | 1-2 hafta |
 
+## Durum (uygulandı)
+
+1-5 numaralı maddeler uygulandı: günlük seri + 3 görev, koleksiyon albümü (12 kart), davet ödülü + skor paylaşımı,
+12 aşamalı sokak (3 bölüm), TR dil. Kalan 6-7 (liderlik tablosu, async düello) sunucu tarafı gerektirir.
+
 ## Önerilen sıra
 1. **1 → 2 → 3** (tek paket, ~1 gün): oyun "bir kez oyna"dan "yarın da gel"e döner.
 2. 7 gün ölçüm: açılış, ilk oturum süresi, paylaşım/davet sayısı, 2. gün dönüş.

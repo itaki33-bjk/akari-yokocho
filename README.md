@@ -20,6 +20,17 @@ telegram/
 
 Testler: `node test/engine.test.mjs`
 
+## Sürüm 2 — retention katmanı (web sürümü)
+
+| Özellik | Ne yapar |
+|---|---|
+| **Günlük seri** | Her gün ilk açılışta +3 enerji; seri gün sayısı gösterilir (ertesi gün devam, boşlukta sıfırlanır) |
+| **Günlük 3 görev** | 6 birleştirme (+40 para) · 2 sipariş (+60 para) · 5 yaprak (+6 enerji) — her gün sıfırlanır, ödül elle alınır |
+| **Koleksiyon albümü** | 12 kart: ilk birleşme, tier 3/4/5, 5 ve 15 sipariş, sokak 3/8/12, seri 3/7, 3 görev |
+| **Davet ödülü** | `?startapp=ref_<id>` ile gelen oyuncu +5 enerji ile başlar; paylaş butonu kendi davet linkini üretir |
+| **İçerik derinliği** | Sokak 5 → **12 aşama / 3 bölüm**; sipariş istekleri 2 → 3 → 3/4 büyür |
+| **Diller** | 日本語 / English / **Türkçe** — Telegram diline göre otomatik seçim, butonla döngü |
+
 ## Oynanış (APK ile birebir)
 
 - 5×5 tahtada aynı seviyedeki iki öğeye dokun → bir üst seviyeye birleşir (🍃→🫙→🫖→🍵→🍡→🎎).
@@ -69,11 +80,15 @@ Adres: `https://itaki33-bjk.github.io/akari-yokocho/`
 
 | Kontrol | Sonuç |
 |---|---|
-| Kural/durum testleri (`node test/engine.test.mjs`) | 18/18 geçti |
+| Kural/durum testleri (`node test/engine.test.mjs`) | 25/25 geçti |
 | 360 dp ve 320 dp genişlik | yatay taşma yok (`scrollWidth == innerWidth`) |
 | Birleşme → seviye +1, puan `tier×12` | doğrulandı |
 | Teslim → +45 kuruş (tier 2), +4 enerji, sipariş sayacı | doğrulandı |
 | Onarım → 100 kuruş düşer, seviye 1/5 | doğrulandı |
 | Hasat → enerji −1, ilk boş slota yaprak | doğrulandı |
 | Kayıt → yenilemede kuruş/enerji/sokak korunuyor | doğrulandı |
-| JA ⇄ EN geçişinde tüm metinler (yer tutucu artığı yok) | doğrulandı |
+| JA ⇄ EN ⇄ TR geçişinde tüm metinler (yer tutucu artığı yok) | doğrulandı |
+| Günlük görev ilerlemesi + ödülün bir kez alınması | doğrulandı |
+| Seri: 1 → 2 gün, boşlukta sıfırlama, +3 enerji | doğrulandı |
+| Koleksiyon: koşul sağlanınca kart açılır, 12 kart | doğrulandı |
+| Davet linki (ref_) +5 enerji, bir kez | doğrulandı |

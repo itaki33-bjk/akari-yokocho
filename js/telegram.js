@@ -43,6 +43,25 @@
     return (u && u.language_code ? u.language_code : (navigator.language || 'ja')).slice(0, 2);
   }
 
+  function userId() {
+    var u = user();
+    return u && u.id ? String(u.id) : '';
+  }
+
+  /* ?startapp=ref_123 veya ?start=ref_123 → 'ref_123' (tarayıcıda da çalışır). */
+  function startParam() {
+    if (available) {
+      var unsafe = tg.initDataUnsafe || {};
+      if (unsafe.start_param) return String(unsafe.start_param);
+    }
+    try {
+      var params = new URLSearchParams(global.location.search || '');
+      return params.get('startapp') || params.get('start') || '';
+    } catch (e) {
+      return '';
+    }
+  }
+
   /* Hafif dokunma geri bildirimi (desteklenmeyen istemcilerde sessiz geçer). */
   function haptic(style) {
     if (!available) return;
@@ -111,6 +130,8 @@
     init: init,
     firstName: firstName,
     languageCode: languageCode,
+    userId: userId,
+    startParam: startParam,
     haptic: haptic,
     save: saveCloud,
     load: loadCloud,

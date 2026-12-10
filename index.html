@@ -5,13 +5,12 @@
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#FFF0DA">
-<meta name="description" content="灯り横丁 — Akari Yokocho: a little tea-house merge game for Telegram.">
+<meta name="description" content="灯り横丁 — Akari Yokocho: a little tea-house merge game for Telegram. JA / EN / TR.">
 <link rel="canonical" href="https://itaki33-bjk.github.io/akari-yokocho/">
-<link rel="image_src" href="https://itaki33-bjk.github.io/akari-yokocho/assets/og.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Akari Yokocho">
 <meta property="og:title" content="灯り横丁 — Akari Yokocho">
-<meta property="og:description" content="Merge tea leaves, serve the neighbors, light up a little tea house. Telegram Mini App, JA/EN.">
+<meta property="og:description" content="Merge tea leaves, serve the neighbors, light up a little tea house. Telegram Mini App, JA / EN / TR.">
 <meta property="og:url" content="https://itaki33-bjk.github.io/akari-yokocho/">
 <meta property="og:image" content="https://itaki33-bjk.github.io/akari-yokocho/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -91,13 +90,24 @@
     <button id="deliver-button" type="button" class="button primary">お届け</button>
   </div>
 
+  <section class="card daily" aria-labelledby="daily-title">
+    <div class="daily-head">
+      <span id="daily-title" class="daily-title">今日の仕事</span>
+      <span id="daily-streak" class="daily-streak">🔥 0</span>
+    </div>
+    <div id="quest-list" class="quest-list"></div>
+  </section>
+
   <section class="card street">
     <div class="street-head">
       <span id="street-label" class="street-label">横丁の修復</span>
-      <span id="street-value" class="street-value">0 / 5</span>
+      <span id="street-value" class="street-value">0 / 12</span>
+    </div>
+    <div class="chapter">
+      <span id="chapter-name" class="chapter-name">灯りともる路地</span>
+      <span id="chapter-progress" class="chapter-progress">0 / 4</span>
     </div>
     <div class="street-lanterns" aria-hidden="true">
-      <span class="street-lantern">🏮</span>
       <span class="street-lantern">🏮</span>
       <span class="street-lantern">🏮</span>
       <span class="street-lantern">🏮</span>
@@ -106,6 +116,22 @@
     <div class="street-track"><div id="street-bar" class="street-bar"></div></div>
     <p id="street-hint" class="street-hint">次は「提灯」 · あと 100 小判</p>
     <button id="restore-button" type="button" class="button restore" disabled>🏮 修復する · 100 小判</button>
+  </section>
+
+  <section class="card album" id="album">
+    <button id="album-toggle" type="button" class="album-head">
+      <span id="album-title" class="album-title">アルバム</span>
+      <span id="album-count" class="album-count">0 / 12</span>
+      <span class="album-chevron" aria-hidden="true">⌄</span>
+    </button>
+    <p id="album-hint" class="album-hint">カードを集めよう</p>
+    <div id="collection-grid" class="collection-grid"></div>
+  </section>
+
+  <section class="card invite">
+    <p id="invite-title" class="invite-title">友だちを誘う</p>
+    <p id="invite-hint" class="invite-hint">招待された友だちは +5 元気でスタート。</p>
+    <button id="invite-button" type="button" class="button ghost invite-button">↗</button>
   </section>
 
   <footer class="foot">

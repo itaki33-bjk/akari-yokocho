@@ -468,7 +468,170 @@ body.is-ready #app { opacity: 1; }
   .stat-value { font-size: 18px; }
 }
 
-/* ---------- karanlık tema (Telegram gece modu) ---------- */
+/* ---------- günlük seri + görevler ---------- */
+
+.streak-chip {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--lantern);
+  background: rgba(255, 244, 224, .9);
+  border: 1px solid rgba(183, 59, 50, .22);
+  padding: 4px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.daily { padding: 11px 12px; display: flex; flex-direction: column; gap: 8px; }
+
+.daily-head { display: flex; justify-content: space-between; align-items: center; }
+
+.daily-title {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  color: var(--wood);
+}
+
+.daily-streak { font-size: 11px; font-weight: 800; color: var(--lantern); font-variant-numeric: tabular-nums; }
+
+.quest-list { display: flex; flex-direction: column; gap: 8px; }
+
+.quest { display: flex; flex-direction: column; gap: 5px; }
+
+.quest-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+
+.quest-label { font-size: 11px; font-weight: 700; color: var(--ink); }
+
+.quest-reward { font-size: 8.5px; font-weight: 600; color: var(--wood); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.quest-bottom { display: flex; align-items: center; gap: 8px; }
+
+.quest-track { flex: 1 1 auto; height: 6px; border-radius: 999px; background: #e7d6c1; overflow: hidden; }
+
+.quest-bar {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #e7a547, var(--lantern));
+  transition: width .3s ease;
+}
+
+.quest-claim {
+  flex: 0 0 auto;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--lantern);
+  border: none;
+  border-radius: 9px;
+  padding: 5px 9px;
+  cursor: pointer;
+  min-height: 26px;
+  min-width: 56px;
+}
+
+.quest-claim:disabled { background: #d8c7ae; color: rgba(255, 255, 255, .9); cursor: default; }
+
+.quest.is-ready .quest-claim { animation: pulse 1.6s ease-in-out infinite; }
+
+.quest.is-claimed { opacity: .6; }
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(183, 59, 50, .45); }
+  50% { box-shadow: 0 0 0 5px rgba(183, 59, 50, 0); }
+}
+
+/* ---------- bölüm satırı ---------- */
+
+.chapter { display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: var(--wood); }
+
+.chapter-name { font-weight: 700; }
+
+.chapter-progress { font-variant-numeric: tabular-nums; }
+
+/* ---------- koleksiyon ---------- */
+
+.album { padding: 10px 12px; }
+
+.album-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  padding: 2px 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.album-title { font-size: 9.5px; font-weight: 800; letter-spacing: .06em; color: var(--wood); }
+
+.album-count { margin-left: auto; font-size: 11px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+.album-chevron { font-size: 12px; color: var(--wood); transition: transform .2s ease; }
+
+.album.is-open .album-chevron { transform: rotate(180deg); }
+
+.album-hint { margin: 4px 0 0; font-size: 9.5px; color: rgba(109, 66, 50, .85); }
+
+.album.has-new { box-shadow: 0 0 0 2px rgba(255, 198, 90, .65); }
+
+.collection-grid {
+  display: none;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.album.is-open .collection-grid { display: grid; }
+
+.card-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 7px 3px;
+  border-radius: 12px;
+  background: var(--tile);
+  border: 1px solid var(--tile-line);
+  cursor: pointer;
+  transition: transform .12s ease;
+}
+
+.card-cell:active { transform: scale(.96); }
+
+.card-cell .card-emoji { font-size: 19px; line-height: 1; }
+
+.card-cell .card-title { font-size: 8px; font-weight: 700; color: var(--wood); text-align: center; line-height: 1.2; }
+
+.card-cell.is-locked { background: rgba(141, 98, 75, .14); border-style: dashed; }
+
+.card-cell.is-locked .card-emoji { color: #8d624b; font-weight: 700; }
+
+/* ---------- davet ---------- */
+
+.invite {
+  padding: 10px 12px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "title button" "hint button";
+  column-gap: 10px;
+  row-gap: 2px;
+  align-items: center;
+}
+
+.invite-title { grid-area: title; margin: 0; font-size: 11px; font-weight: 800; color: var(--ink); }
+
+.invite-hint { grid-area: hint; margin: 0; font-size: 9.5px; color: rgba(109, 66, 50, .9); overflow-wrap: anywhere; }
+
+.invite-button { grid-area: button; padding: 9px 13px; min-height: 38px; font-size: 13px; }
+
+/* ---------- gece modu ---------- */
+
+html[data-tg-theme="dark"] .streak-chip { background: #3d2c24; border-color: #6a4a36; }
 
 html[data-tg-theme="dark"] {
   --ink: #f6e7d4;
@@ -504,3 +667,19 @@ html[data-tg-theme="dark"] .street-label { color: rgba(246, 231, 212, .7); }
 html[data-tg-theme="dark"] #subtitle { color: rgba(246, 231, 212, .8); }
 html[data-tg-theme="dark"] .street-lantern { opacity: .18; }
 html[data-tg-theme="dark"] .street-lantern.is-on { opacity: 1; }
+
+/* gece modu — yeni bileşenler */
+html[data-tg-theme="dark"] .quest-track { background: #4a3427; }
+html[data-tg-theme="dark"] .quest-label { color: #f6e7d4; }
+html[data-tg-theme="dark"] .quest-claim:disabled { background: #4a3427; color: rgba(246, 231, 212, .6); }
+html[data-tg-theme="dark"] .daily-title,
+html[data-tg-theme="dark"] .album-title,
+html[data-tg-theme="dark"] .chapter { color: rgba(246, 231, 212, .78); }
+html[data-tg-theme="dark"] .album-count,
+html[data-tg-theme="dark"] .invite-title { color: #f6e7d4; }
+html[data-tg-theme="dark"] .invite-hint,
+html[data-tg-theme="dark"] .album-hint { color: rgba(246, 231, 212, .8); }
+html[data-tg-theme="dark"] .card-cell { background: #4a3427; border-color: #6a4a36; }
+html[data-tg-theme="dark"] .card-cell .card-title { color: #f3dcbd; }
+html[data-tg-theme="dark"] .card-cell.is-locked { background: rgba(255, 255, 255, .05); }
+html[data-tg-theme="dark"] .quest-reward { color: rgba(246, 231, 212, .72); }

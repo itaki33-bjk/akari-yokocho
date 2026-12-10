@@ -4,7 +4,10 @@
   'use strict';
 
   var MAX_TIER = 5;
-  var STREET_COSTS = [100, 150, 200, 250, 300];
+
+  /* 12 aşama — 3 bölüm × 4 aşama. Kotlin sürümü 5 aşamaydı; web sürümü içerik derinliği için uzatıldı. */
+  var STREET_COSTS = [100, 150, 200, 250, 300, 350, 450, 550, 650, 800, 950, 1100];
+  var CHAPTER_SIZE = 4;
 
   function merge(board, first, second) {
     if (first < 0 || first >= board.length) return null;
@@ -76,16 +79,32 @@
     return level >= 0 && level < STREET_COSTS.length ? STREET_COSTS[level] : null;
   }
 
+  /* Bölüm numarası (0 tabanlı): 0-3 → 0, 4-7 → 1, 8-11 → 2 */
+  function chapterOf(level) {
+    var c = Math.floor(level / CHAPTER_SIZE);
+    return c < 0 ? 0 : c;
+  }
+
+  /* Sıradaki sipariş seviyesi: ilk 4 sipariş tier 2, sonraki 6 sipariş tier 3, sonrası 3/4 dönüşümlü. */
+  function requestedTierFor(ordersCompleted) {
+    if (ordersCompleted < 4) return 2;
+    if (ordersCompleted < 10) return 3;
+    return ordersCompleted % 2 === 0 ? 3 : 4;
+  }
+
   global.YokochoEngine = {
     MAX_TIER: MAX_TIER,
     STREET_COSTS: STREET_COSTS,
     STREET_MAX_LEVEL: STREET_COSTS.length,
+    CHAPTER_SIZE: CHAPTER_SIZE,
     merge: merge,
     deliverOrder: deliverOrder,
     freshBoard: freshBoard,
     hasMerge: hasMerge,
     hasMove: hasMove,
     shuffle: shuffle,
-    streetCost: streetCost
+    streetCost: streetCost,
+    chapterOf: chapterOf,
+    requestedTierFor: requestedTierFor
   };
 })(typeof window !== 'undefined' ? window : globalThis);
