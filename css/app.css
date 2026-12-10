@@ -494,3 +494,13 @@ html[data-tg-theme="dark"] .tile.is-filled .tile-icon,
 html[data-tg-theme="dark"] .tile .tile-tier { color: #f3dcbd; }
 html[data-tg-theme="dark"] .icon-button,
 html[data-tg-theme="dark"] #lang-button { background: #3d2c24; border-color: #6a4a36; }
+
+/* gece modunda ikincil metinler okunur kalsın */
+html[data-tg-theme="dark"] .stat-hint,
+html[data-tg-theme="dark"] .order-hint,
+html[data-tg-theme="dark"] .street-hint { color: rgba(246, 231, 212, .82); }
+html[data-tg-theme="dark"] .order-label,
+html[data-tg-theme="dark"] .street-label { color: rgba(246, 231, 212, .7); }
+html[data-tg-theme="dark"] #subtitle { color: rgba(246, 231, 212, .8); }
+html[data-tg-theme="dark"] .street-lantern { opacity: .18; }
+html[data-tg-theme="dark"] .street-lantern.is-on { opacity: 1; }
