@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Akari Yokocho — paylaşım kartı</title>
+<style>
+  @page { size: 1200px 630px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", "Meiryo", system-ui, sans-serif;
+    background:
+      radial-gradient(900px 520px at 88% -12%, rgba(255, 212, 110, .55), transparent 62%),
+      radial-gradient(700px 460px at -8% 108%, rgba(183, 59, 50, .22), transparent 60%),
+      linear-gradient(160deg, #fff3de 0%, #f4dcbb 55%, #e8c9a2 100%);
+    color: #432d2b;
+    display: flex;
+    align-items: center;
+    gap: 54px;
+    padding: 54px 64px;
+  }
+
+  .lantern { width: 250px; height: 250px; flex: 0 0 auto; filter: drop-shadow(0 18px 26px rgba(120, 60, 30, .28)); }
+
+  .text { flex: 1 1 auto; min-width: 0; }
+
+  .kicker {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 22px; font-weight: 700; letter-spacing: .22em;
+    color: #b73b32; text-transform: uppercase; margin-bottom: 14px;
+  }
+  .kicker i { display: block; width: 46px; height: 4px; border-radius: 4px; background: #b73b32; }
+
+  h1 { font-size: 92px; line-height: 1; font-weight: 900; letter-spacing: .04em; }
+  .romaji { margin-top: 10px; font-size: 40px; font-weight: 800; letter-spacing: .16em; color: #6d4232; }
+  .tagline { margin-top: 18px; font-size: 27px; font-weight: 600; color: #6d4232; line-height: 1.35; max-width: 620px; }
+
+  .row { display: flex; align-items: center; gap: 14px; margin-top: 30px; }
+
+  .tiles { display: flex; gap: 10px; }
+  .tile {
+    width: 66px; height: 66px; border-radius: 16px;
+    background: #ffe8c5; border: 1px solid #e2c9a6;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    box-shadow: 0 6px 14px rgba(109, 66, 50, .12);
+  }
+  .tile span { font-size: 30px; line-height: 1; }
+  .tile b { font-size: 13px; color: #6d4232; }
+
+  .cta {
+    margin-left: auto;
+    display: inline-flex; align-items: center; gap: 12px;
+    background: #b73b32; color: #fff;
+    padding: 20px 30px; border-radius: 999px;
+    font-size: 27px; font-weight: 800; letter-spacing: .02em;
+    box-shadow: 0 10px 0 #8f2a23, 0 18px 30px rgba(143, 42, 35, .35);
+  }
+  .cta b { font-weight: 900; }
+
+  .foot {
+    position: absolute; left: 64px; bottom: 34px;
+    font-size: 22px; font-weight: 700; color: rgba(109, 66, 50, .78);
+    letter-spacing: .04em;
+  }
+</style>
+</head>
+<body>
+  <svg class="lantern" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="49" fill="#F6D69C"/>
+    <circle cx="50" cy="50" r="49" fill="none" stroke="#e9c184" stroke-width="1.2"/>
+    <line x1="50" y1="6" x2="50" y2="21" stroke="#6D4232" stroke-width="4.5" stroke-linecap="round"/>
+    <rect x="21" y="22" width="58" height="59" rx="11" fill="#B73B32"/>
+    <ellipse cx="50" cy="51" rx="15" ry="22" fill="#D9564B" opacity=".55"/>
+    <line x1="30" y1="27" x2="30" y2="76" stroke="#FFD46E" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="70" y1="27" x2="70" y2="76" stroke="#FFD46E" stroke-width="3.6" stroke-linecap="round"/>
+    <line x1="19" y1="23" x2="81" y2="23" stroke="#6D4232" stroke-width="6" stroke-linecap="round"/>
+    <line x1="19" y1="81" x2="81" y2="81" stroke="#6D4232" stroke-width="6" stroke-linecap="round"/>
+    <line x1="50" y1="82" x2="50" y2="97" stroke="#6D4232" stroke-width="3.6" stroke-linecap="round"/>
+  </svg>
+
+  <div class="text">
+    <div class="kicker"><i></i>Telegram Mini App</div>
+    <h1>灯り横丁</h1>
+    <div class="romaji">AKARI YOKOCHO</div>
+    <p class="tagline">Merge tea leaves, serve the neighbors,<br>light up a little tea house.</p>
+
+    <div class="row">
+      <div class="tiles">
+        <div class="tile"><span>🍃</span><b>1</b></div>
+        <div class="tile"><span>🫖</span><b>3</b></div>
+        <div class="tile"><span>🍵</span><b>4</b></div>
+        <div class="tile"><span>🍡</span><b>5</b></div>
+      </div>
+      <div class="cta">▶ <b>PLAY</b></div>
+    </div>
+  </div>
+
+  <div class="foot">t.me/AkariYokochoBot</div>
+</body>
+</html>

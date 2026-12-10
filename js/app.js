@@ -281,7 +281,11 @@
   }
 
   function onShare() {
-    TG.share('https://t.me', t(UI.shareText));
+    /* Bot hazır olduğunda buraya bot linkini yaz: 'https://t.me/AkariYokochoBot'
+       Boşsa oyunun kendi adresi paylaşılır. */
+    var shareUrl = '';
+    if (!shareUrl) shareUrl = location.origin + location.pathname;
+    TG.share(shareUrl, t(UI.shareText));
   }
 
   /* ---------- başlat ---------- */
