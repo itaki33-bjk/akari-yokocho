@@ -1,4 +1,4 @@
-/* 灯り横丁 — Akari Yokocho
+/* 灯り横丁 — Tea Lane
    Saf oyun kuralları (Kotlin MergeEngine ile birebir aynı davranış). */
 (function (global) {
   'use strict';

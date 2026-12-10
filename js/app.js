@@ -80,8 +80,8 @@
     },
     shareText: {
       ja: '灯り横丁でひと休み。小さな茶屋を灯そう！',
-      en: 'Take a break in Akari Yokocho — light up a little tea house!',
-      tr: 'Akari Yokocho’da mola ver — küçük çayevini yeniden aydınlat!'
+      en: 'Take a break in Tea Lane — light up a little tea house!',
+      tr: 'Tea Lane’de mola ver — küçük çayevini yeniden aydınlat!'
     },
     shareProgress: { ja: '横丁 %d/%d 修復 · 連続 %d 日', en: 'Street %d/%d restored · streak %d', tr: 'Sokak %d/%d onarıldı · seri %d gün' },
     cardUnlocked: { ja: '新しいカード！', en: 'New card unlocked!', tr: 'Yeni kart açıldı!' },
@@ -357,7 +357,7 @@
     var lang = code();
     var now = Date.now();
 
-    setText(el.title, lang === 'ja' ? '灯り横丁' : 'AKARI YOKOCHO');
+    setText(el.title, lang === 'ja' ? '灯り横丁' : 'TEA LANE');
     setText(el.subtitle, L('subtitle'));
     setText(el.langButton, L('langButton'));
     document.documentElement.lang = lang;
@@ -486,7 +486,7 @@
     TG.haptic('soft');
   }
 
-  /* Bot hazır olunca: 'https://t.me/AkariYokochoBot'. Boşsa site adresi kullanılır. */
+  /* Bot hazır olunca: 'https://t.me/TeaLaneBot'. Boşsa site adresi kullanılır. */
   var BOT_LINK = '';
 
   function shareLink() {

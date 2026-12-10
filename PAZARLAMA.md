@@ -4,10 +4,10 @@
 
 | Ne | Değer | Durum |
 |---|---|---|
-| Oyun adı | **灯り横丁 / Akari Yokocho** ("ışıklı ara sokak") | APK ile aynı, değişmedi |
-| Bot görünen adı | `灯り横丁 · Akari Yokocho` | BotFather'da "Name" alanı |
-| Bot kullanıcı adı | **@AkariYokochoBot** | Kontrol edildi: **boş** (10 Ar 2026) |
-| Yedek kullanıcı adları | @YokochoMergeBot, @AkariTeaHouseBot | ikisi de boş |
+| Oyun adı | **Tea Lane** (灯り横丁 = "ışıklı ara sokak") | Global EN için kısa, okunur, aranabilir |
+| Bot görünen adı | `Tea Lane · 灯り横丁` | BotFather'da "Name" alanı |
+| Bot kullanıcı adı | **@TeaLaneBot** | Kontrol edildi: **boş** (10 Ar 2026) |
+| Yedek kullanıcı adları | @TeaLineBot, @AkariLaneBot | ikisi de boş |
 | Avatar (512×512) | `assets/bot-avatar-512.png` | hazır |
 | Paylaşım kartı (1200×630) | `assets/og.png` | hazır, siteye meta olarak eklendi |
 | Oyun adresi | https://itaki33-bjk.github.io/akari-yokocho/ | yayında |
@@ -16,14 +16,14 @@
 
 1. Telegram'da **@BotFather** → `/newbot`
 2. **Name:** `灯り横丁 · Akari Yokocho`
-3. **Username:** `AkariYokochoBot`
+3. **Username:** `TeaLaneBot`
 4. `/setuserpic` → `assets/bot-avatar-512.png`
 5. `/setdescription` → `灯り横丁 — a little tea-house merge game. 茶葉を育てて、横丁に灯りをともそう。Merge tea leaves, serve the neighbors.`
 6. `/setabouttext` → `Merge puzzle in Telegram. JA / EN.`
 7. Mini App'i bağla — iki yol:
    - **Hazır betik:** `BOT_TOKEN=... node tools/set-menu-button.mjs` (sohbet menüsüne "Oyun" butonu)
    - **BotFather:** `/newapp` → bot seç → başlık → **Web App URL** = `https://itaki33-bjk.github.io/akari-yokocho/`
-8. Profil linki artık `t.me/AkariYokochoBot` — tüm reklamların hedefi bu olacak.
+8. Profil linki artık `t.me/TeaLaneBot` — tüm reklamların hedefi bu olacak.
 
 > Not: `tools/set-menu-button.mjs` geri alınabilir (`--reset`). Bot token'ı asla koda/yazıya yazma.
 
@@ -65,7 +65,7 @@ ilk ayda girmenin anlamı yok.
 
 | Gün | İş | Çıktı |
 |---|---|---|
-| 1 | BotFather: bot + avatar + açıklama + mini app; `t.me/AkariYokochoBot` linkini test et | Oynanabilir link |
+| 1 | BotFather: bot + avatar + açıklama + mini app; `t.me/TeaLaneBot` linkini test et | Oynanabilir link |
 | 2 | Paylaşım: kendi Telegram Story + 3-5 arkadaş/grup; "ilk 10 kişi" geri bildirimi topla | 10-30 açılış |
 | 3 | Bot içine karşılama mesajı + "Oyun" butonu; `/start` cevabına oyun linki | Bot akışı |
 | 4 | X'te 15 sn gameplay GIF (merge + sipariş teslimi), JA + EN açıklama, #マージゲーム #ミニゲーム | İlk organik trafik |

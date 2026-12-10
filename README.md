@@ -1,6 +1,6 @@
-# 灯り横丁 — Akari Yokocho · Telegram Mini App
+# Tea Lane (灯り横丁) · Telegram Mini App
 
-Japon pazarı için yapılmış merge-puzzle oyununun (Kotlin/Compose sürümü: `../app`) **Telegram içinde
+Tea Lane — eskiden Akari Yokocho. Japon temalı merge-puzzle oyununun (Kotlin/Compose sürümü: `../app`) **Telegram içinde
 çalışan web sürümü**. Derleme adımı yok; statik dosyalar herhangi bir HTTPS sunucusunda çalışır.
 
 ## Dosyalar

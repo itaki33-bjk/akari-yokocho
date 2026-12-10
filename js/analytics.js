@@ -1,4 +1,4 @@
-/* Akari Yokocho — hafif olay ölçümü (cPanel/PHP ucu).
+/* Tea Lane (灯り横丁) — hafif olay ölçümü (cPanel/PHP ucu).
    Uç tanımlı değilse hiçbir istek yapmaz; oyun çevrimdışı da çalışır. */
 (function (global) {
   'use strict';
